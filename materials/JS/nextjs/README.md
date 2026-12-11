@@ -703,3 +703,15 @@ Next автоматически собирает метаднные и упак�
 
 # Безопаность
 *[Дописать](https://nextjs.org/docs/app/guides/data-security)*
+
+# Интернационализация
+По сути тут предлагается ловить через прокси язык браузера (хэдер `accept-language`), а дальше хранить локализацию как часть роута - это удобно тем, что мы можем, скажем, локализовать лишь часть путей, но, как по мне, немного засоряет путь
+
+[Дока](https://nextjs.org/docs/app/guides/internationalization)
+
+[Пример с Гитхаба](https://github.com/vercel/next.js/tree/canary/examples/i18n-routing)
+
+Библиотеки для быстрой настройки:
+- [next-intl](https://next-intl.dev/docs/routing/setup) - *мне показалась самой прикольной*
+- [next-inernational](https://github.com/QuiiBz/next-international) - нет доков
+- [next-i18n-router](https://github.com/i18nexus/next-i18n-router)
