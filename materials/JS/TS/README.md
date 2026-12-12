@@ -1,6 +1,36 @@
 # TypeScript
 TypeScript is the modification of JavaScript which protects us from most of of type bugs.
 
+- [TypeScript](#typescript)
+- [Cheat sheet](#cheat-sheet)
+  - [Installation and basic using](#installation-and-basic-using)
+  - [Primitive types](#primitive-types)
+  - [Link types](#link-types)
+    - [Functions](#functions)
+  - [DOM-object](#dom-object)
+- [Утилилатрные типы](#утилилатрные-типы)
+  - [`Awaited<T>`](#awaitedt)
+  - [`Partial<T>`/`Required<T>`](#partialtrequiredt)
+  - [`Readonly<T>`](#readonlyt)
+  - [`Record<Keys, T>`](#recordkeys-t)
+  - [`Pick<T, Keys>`/`Omit<T, Keys>`](#pickt-keysomitt-keys)
+  - [`Exclude<UnionT, ExcludingUnion>`/`Extract<UnionT, ExcludingUnion>`](#excludeuniont-excludingunionextractuniont-excludingunion)
+  - [`NonNullable<T>`](#nonnullablet)
+  - [`Parameters<FuncT>`/`ConstructorParamters<FuncT>`](#parametersfunctconstructorparamtersfunct)
+  - [`ReturnType<FuncT>`](#returntypefunct)
+  - [`InstanceType<T>`](#instancetypet)
+  - [`NoInfer<T>`](#noinfert)
+  - [`ThisParameterType<T>`](#thisparametertypet)
+  - [`OmitThisParameter<T>`](#omitthisparametert)
+  - [`ThisType<T>`](#thistypet)
+- [Литералы](#литералы)
+- [Narrowing](#narrowing)
+- [Индексный доступ](#индексный-доступ)
+- [Дженерики](#дженерики)
+  - [Ковариация и контрвариация](#ковариация-и-контрвариация)
+- [Условные типы](#условные-типы)
+- [Маппинг типов](#маппинг-типов)
+
 # Cheat sheet
 ![](./cheat_sheet.png)
 
