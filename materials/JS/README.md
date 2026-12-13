@@ -1,88 +1,88 @@
 # JavaScript
 
-## Содержание
+# Содержание
 
 - [JavaScript](#javascript)
-  - [Содержание](#содержание)
-  - [Событийный цикл и среда выполнения](#событийный-цикл-и-среда-выполнения)
-    - [Событийный цикл: микро- и макрозадачи](#событийный-цикл-микро--и-макрозадачи)
-      - [settimeout-iv](#settimeout-iv)
-      - [setTimeout-0ms](#settimeout-0ms)
-      - [setTimeout-2](#settimeout-2)
-      - [setTimeout-III](#settimeout-iii)
-      - [requestanimationframe](#requestanimationframe)
-    - [Микрозадачи](#микрозадачи)
-    - [JavaScript execution model](#javascript-execution-model)
-  - [Промисы и асинхронность](#промисы-и-асинхронность)
-    - [Async JS: введение, промисы, async/await (MDN)](#async-js-введение-промисы-asyncawait-mdn)
-      - [Promise-executor-IV](#promise-executor-iv)
-      - [Promise-executor-II](#promise-executor-ii)
-    - [Async/await](#asyncawait)
-      - [async](#async)
-      - [return-await](#return-await)
-      - [async-await](#async-await)
-    - [Цепочки промисов](#цепочки-промисов)
-      - [Promise-Order-III](#promise-order-iii)
-      - [promise-order-II](#promise-order-ii)
-      - [4-Promise-then-callbacks-II](#4-promise-then-callbacks-ii)
-    - [Promise API](#promise-api)
-    - [Пройти тест по JS + React ещё раз (в чате)](#пройти-тест-по-js--react-ещё-раз-в-чате)
-      - [Promise-prototype-finally](#promise-prototype-finally)
-    - [Практика: реализовать Promise.all (BFE.dev #32)](#практика-реализовать-promiseall-bfedev-32)
-      - [Promise-all](#promise-all)
-      - [Promise-all-II](#promise-all-ii)
-    - [Практика: реализовать Promise.any без Promise.race, any и await (BFE.dev #34)](#практика-реализовать-promiseany-без-promiserace-any-и-await-bfedev-34)
-    - [Практика: реализовать Promise.allSettled (BFE.dev #33)](#практика-реализовать-promiseallsettled-bfedev-33)
-    - [Практика: реализовать Promise.race (BFE.dev #35)](#практика-реализовать-promiserace-bfedev-35)
-    - [AbortController](#abortcontroller)
-  - [Области видимости и функции](#области-видимости-и-функции)
-    - [Замыкание](#замыкание)
-      - [closure-1](#closure-1)
-      - [block-scope-1](#block-scope-1)
-    - [var](#var)
-      - [try-catch](#try-catch)
-      - [function](#function)
-    - [Объект функции, NFE](#объект-функции-nfe)
-      - [undefined](#undefined)
-    - [Практика: Event Emitter (Т-Банк)](#практика-event-emitter-т-банк)
-  - [Обработка исключений](#обработка-исключений)
-    - [try / catch / finally](#try--catch--finally)
-      - [try-catch-finally](#try-catch-finally)
-      - [try-catch-finally-2](#try-catch-finally-2)
-  - [Контекст вызова](#контекст-вызова)
-    - [Методы объекта, this](#методы-объекта-this)
-      - [this-VII](#this-vii)
-      - [this-II](#this-ii)
-    - [Reference Type](#reference-type)
-    - [call/apply и декораторы](#callapply-и-декораторы)
-      - [Function-call](#function-call)
-    - [Привязка контекста, bind](#привязка-контекста-bind)
-  - [Прототипы, классы и свойства объектов](#прототипы-классы-и-свойства-объектов)
-    - [Прототипное наследование](#прототипное-наследование)
-      - [Inheritance](#inheritance)
-    - [F.prototype](#fprototype)
-      - [constructor](#constructor)
-    - [Встроенные прототипы](#встроенные-прототипы)
-    - [Методы прототипов, объекты без свойства __proto__](#методы-прототипов-объекты-без-свойства-proto)
-    - [Общая глава про классы - выпишу только то, что неочевидно](#общая-глава-про-классы---выпишу-только-то-что-неочевидно)
-    - [Флаги и дескрипторы свойств](#флаги-и-дескрипторы-свойств)
-    - [Proxy и Reflect](#proxy-и-reflect)
-      - [proxy-i](#proxy-i)
-  - [Итерируемые объекты и генераторы](#итерируемые-объекты-и-генераторы)
-    - [Итерируемые объекты](#итерируемые-объекты)
-      - [iterable](#iterable)
-    - [Генераторы](#генераторы)
-  - [Модули и TypeScript](#модули-и-typescript)
-    - [Модули](#модули)
-    - [TypeScript за 5 минут](#typescript-за-5-минут)
-  - [Подборки BFE](#подборки-bfe)
-    - [Практика: 5–10 квизов «что выведет код» про промисы, setTimeout и async (BFE.dev)](#практика-510-квизов-что-выведет-код-про-промисы-settimeout-и-async-bfedev)
-    - [Практика: ещё 10 квизов BFE на порядок вывода, по 2–3 минуты на каждый](#практика-ещё-10-квизов-bfe-на-порядок-вывода-по-23-минуты-на-каждый)
-    - [Практика: 10 квизов BFE на порядок вывода, по 2–3 минуты](#практика-10-квизов-bfe-на-порядок-вывода-по-23-минуты)
+- [Содержание](#содержание)
+- [Событийный цикл и среда выполнения](#событийный-цикл-и-среда-выполнения)
+  - [Событийный цикл: микро- и макрозадачи](#событийный-цикл-микро--и-макрозадачи)
+    - [settimeout-iv](#settimeout-iv)
+    - [setTimeout-0ms](#settimeout-0ms)
+    - [setTimeout-2](#settimeout-2)
+    - [setTimeout-III](#settimeout-iii)
+    - [requestanimationframe](#requestanimationframe)
+  - [Микрозадачи](#микрозадачи)
+  - [JavaScript execution model](#javascript-execution-model)
+- [Промисы и асинхронность](#промисы-и-асинхронность)
+  - [Async JS: введение, промисы, async/await (MDN)](#async-js-введение-промисы-asyncawait-mdn)
+    - [Promise-executor-IV](#promise-executor-iv)
+    - [Promise-executor-II](#promise-executor-ii)
+  - [Async/await](#asyncawait)
+    - [async](#async)
+    - [return-await](#return-await)
+    - [async-await](#async-await)
+  - [Цепочки промисов](#цепочки-промисов)
+    - [Promise-Order-III](#promise-order-iii)
+    - [promise-order-II](#promise-order-ii)
+    - [4-Promise-then-callbacks-II](#4-promise-then-callbacks-ii)
+  - [Promise API](#promise-api)
+  - [Пройти тест по JS + React ещё раз (в чате)](#пройти-тест-по-js--react-ещё-раз-в-чате)
+    - [Promise-prototype-finally](#promise-prototype-finally)
+  - [Практика: реализовать Promise.all (BFE.dev #32)](#практика-реализовать-promiseall-bfedev-32)
+    - [Promise-all](#promise-all)
+    - [Promise-all-II](#promise-all-ii)
+  - [Практика: реализовать Promise.any без Promise.race, any и await (BFE.dev #34)](#практика-реализовать-promiseany-без-promiserace-any-и-await-bfedev-34)
+  - [Практика: реализовать Promise.allSettled (BFE.dev #33)](#практика-реализовать-promiseallsettled-bfedev-33)
+  - [Практика: реализовать Promise.race (BFE.dev #35)](#практика-реализовать-promiserace-bfedev-35)
+  - [AbortController](#abortcontroller)
+- [Области видимости и функции](#области-видимости-и-функции)
+  - [Замыкание](#замыкание)
+    - [closure-1](#closure-1)
+    - [block-scope-1](#block-scope-1)
+  - [var](#var)
+    - [try-catch](#try-catch)
+    - [function](#function)
+  - [Объект функции, NFE](#объект-функции-nfe)
+    - [undefined](#undefined)
+  - [Практика: Event Emitter (Т-Банк)](#практика-event-emitter-т-банк)
+- [Обработка исключений](#обработка-исключений)
+  - [try / catch / finally](#try--catch--finally)
+    - [try-catch-finally](#try-catch-finally)
+    - [try-catch-finally-2](#try-catch-finally-2)
+- [Контекст вызова](#контекст-вызова)
+  - [Методы объекта, this](#методы-объекта-this)
+    - [this-VII](#this-vii)
+    - [this-II](#this-ii)
+  - [Reference Type](#reference-type)
+  - [call/apply и декораторы](#callapply-и-декораторы)
+    - [Function-call](#function-call)
+  - [Привязка контекста, bind](#привязка-контекста-bind)
+- [Прототипы, классы и свойства объектов](#прототипы-классы-и-свойства-объектов)
+  - [Прототипное наследование](#прототипное-наследование)
+    - [Inheritance](#inheritance)
+  - [F.prototype](#fprototype)
+    - [constructor](#constructor)
+  - [Встроенные прототипы](#встроенные-прототипы)
+  - [Методы прототипов, объекты без свойства `__proto__`](#методы-прототипов-объекты-без-свойства-__proto__)
+  - [Общая глава про классы - выпишу только то, что неочевидно](#общая-глава-про-классы---выпишу-только-то-что-неочевидно)
+  - [Флаги и дескрипторы свойств](#флаги-и-дескрипторы-свойств)
+  - [Proxy и Reflect](#proxy-и-reflect)
+    - [proxy-i](#proxy-i)
+- [Итерируемые объекты и генераторы](#итерируемые-объекты-и-генераторы)
+  - [Итерируемые объекты](#итерируемые-объекты)
+    - [iterable](#iterable)
+  - [Генераторы](#генераторы)
+- [Модули и TypeScript](#модули-и-typescript)
+  - [Модули](#модули)
+  - [TypeScript за 5 минут](#typescript-за-5-минут)
+- [Подборки BFE](#подборки-bfe)
+  - [Практика: 5–10 квизов «что выведет код» про промисы, setTimeout и async (BFE.dev)](#практика-510-квизов-что-выведет-код-про-промисы-settimeout-и-async-bfedev)
+  - [Практика: ещё 10 квизов BFE на порядок вывода, по 2–3 минуты на каждый](#практика-ещё-10-квизов-bfe-на-порядок-вывода-по-23-минуты-на-каждый)
+  - [Практика: 10 квизов BFE на порядок вывода, по 2–3 минуты](#практика-10-квизов-bfe-на-порядок-вывода-по-23-минуты)
 
-## Событийный цикл и среда выполнения
+# Событийный цикл и среда выполнения
 
-### Событийный цикл: микро- и макрозадачи
+## Событийный цикл: микро- и макрозадачи
 
 <https://learn.javascript.ru/event-loop>
 
@@ -115,43 +115,43 @@ macro -> all micro -> render -> macro ...
 
 **Кейсы BFE**
 
-#### settimeout-iv
+### settimeout-iv
 
 <https://bigfrontend.dev/quiz/settimeout-iv>
 
 ERROR - я не понимаю, почему не 5 1 4 2 3
 
-#### setTimeout-0ms
+### setTimeout-0ms
 
 <https://bigfrontend.dev/quiz/setTimeout-0ms>
 
 OK - по идее порядок должен быть недетерминирован - я ещё слышал, что минимальное время ожидания 4мс - правда ли это? Или в данном случае таймаут просто задаёт порядок в очереди?
 
-#### setTimeout-2
+### setTimeout-2
 
 <https://bigfrontend.dev/quiz/setTimeout-2>
 
 OK - код надо читать не жопой...
 
-#### setTimeout-III
+### setTimeout-III
 
 <https://bigfrontend.dev/quiz/setTimeout-III>
 
 OK - присваивается по адресу сразу?
 
-#### requestanimationframe
+### requestanimationframe
 
 <https://bigfrontend.dev/quiz/requestanimationframe>
 
 ERROR - дичть какая-то... Вообще, фишка в том, что рендер происходит не всегда, т.к. таймеры новой макрозадачи могут оказаться быстрее, чем 1000 / частоту мс, но в данном случае кадр сильно просрочился, поэтому он точно пойдёт после основной макрозадачи - должно 1 6 3 4 2 5, но, хотя даже браузер выводит так, ответ не принимается. Если сделать 1 6 2 3 4 5, тоже не принимает
 
-### Микрозадачи
+## Микрозадачи
 
 <https://learn.javascript.ru/microtask-queue>
 
 В конце цикла обработки микрозадач имеющиеся промисы проверяются на наличие ошибок. Если был rejected-промис, для которого мы не обработали ошибку, кидается событие unhandledrejection.
 
-### JavaScript execution model
+## JavaScript execution model
 
 <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model>
 
@@ -165,9 +165,9 @@ ERROR - дичть какая-то... Вообще, фишка в том, что
 
 В остальном ничего шибко интересного не было. Разве что есть возможность создать кластера агентов, которые будут работать с `SharedArrayBuffer`, дающий доступ к разделяемой памяти - делать так без особой нужды не рекомендуется, а если и делать, то работать с этой памятья через Atomic-операции и следить, чтобы не было дэдлоков
 
-## Промисы и асинхронность
+# Промисы и асинхронность
 
-### Async JS: введение, промисы, async/await (MDN)
+## Async JS: введение, промисы, async/await (MDN)
 
 <https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS>
 
@@ -177,73 +177,73 @@ ERROR - дичть какая-то... Вообще, фишка в том, что
 
 **Кейсы BFE**
 
-#### Promise-executor-IV
+### Promise-executor-IV
 
 <https://bigfrontend.dev/quiz/Promise-executor-IV>
 
 OK - достаточно хитрая таска - держим в голове, что тело нового промиса само по себе синхронно, то есть начинает исполняться в момент создания промиса
 
-#### Promise-executor-II
+### Promise-executor-II
 
 <https://bigfrontend.dev/quiz/Promise-executor-II>
 
 OK - Promise.resolve и Promise.reject могут вернуть исходный объект, тогда как .than, .catch и .finally всегда возвращают новые
 
-### Async/await
+## Async/await
 
 <https://learn.javascript.ru/async-await>
 
 **Кейсы BFE**
 
-#### async
+### async
 
 <https://bigfrontend.dev/quiz/async>
 
 люая async-функция возвращает новый промис из имеющегося, т.к. промис thenable?
 
-#### return-await
+### return-await
 
 <https://bigfrontend.dev/quiz/return-await>
 
 OK
 
-#### async-await
+### async-await
 
 <https://bigfrontend.dev/quiz/async-await>
 
 OK - помним, что async функция кладёт микрозадачу в момент принятия значения из await
 
-### Цепочки промисов
+## Цепочки промисов
 
 <https://learn.javascript.ru/promise-chaining>
 
 **Кейсы BFE**
 
-#### Promise-Order-III
+### Promise-Order-III
 
 <https://bigfrontend.dev/quiz/Promise-Order-III>
 
 OK
 
-#### promise-order-II
+### promise-order-II
 
 <https://bigfrontend.dev/quiz/promise-order-II>
 
 OK - помнить, что catch/then возвращает новый промис => псоел одного catch скорее всего новые не отработают
 
-#### 4-Promise-then-callbacks-II
+### 4-Promise-then-callbacks-II
 
 <https://bigfrontend.dev/quiz/4-Promise-then-callbacks-II>
 
 OK - помнить, что catch возвращает новый промис
 
-### Promise API
+## Promise API
 
 <https://learn.javascript.ru/promise-api>
 
 Вообще ничего нового не было
 
-### Пройти тест по JS + React ещё раз (в чате)
+## Пройти тест по JS + React ещё раз (в чате)
 
 Небольшое уточнение по finally: если нет ошибок, он не прокидывает исходный промис, а возвращает новый с тем же значением
 
@@ -258,53 +258,53 @@ q.then(console.log); // 7
 
 **Кейсы BFE**
 
-#### Promise-prototype-finally
+### Promise-prototype-finally
 
 <https://bigfrontend.dev/quiz/Promise-prototype-finally>
 
 OK - Очень хорошая и хитрая задачка - finally НЕ ПРИНИМАЕТ аргументы и возвращает исходный промис во всех случаях, кроме возврата rejected-промиса либо вызова throw, то есть возврат нового fullfilled-промиса ни на что не повлияет
 
-### Практика: реализовать Promise.all (BFE.dev #32)
+## Практика: реализовать Promise.all (BFE.dev #32)
 
 <https://bigfrontend.dev/problem/implement-Promise-all>
 
 **Кейсы BFE**
 
-#### Promise-all
+### Promise-all
 
 <https://bigfrontend.dev/quiz/Promise-all>
 
 OK - чистые значения автоматически оборачиваются в Promise.resolve?
 
-#### Promise-all-II
+### Promise-all-II
 
 <https://bigfrontend.dev/quiz/Promise-all-II>
 
 OK
 
-### Практика: реализовать Promise.any без Promise.race, any и await (BFE.dev #34)
+## Практика: реализовать Promise.any без Promise.race, any и await (BFE.dev #34)
 
 <https://bigfrontend.dev/problem/implement-Promise-any>
 
 Помним о `Promise.resolve` - в современном JS сам по себе не используется, но в таких задачах полезен
 
-### Практика: реализовать Promise.allSettled (BFE.dev #33)
+## Практика: реализовать Promise.allSettled (BFE.dev #33)
 
 <https://bigfrontend.dev/problem/implement-Promise-allSettled>
 
 Чётко выделить лишь iterable можно через for..of - для неинтерируемых объектов он выкинет исключение, тогда как Array.from преобразовал бы их
 
-### Практика: реализовать Promise.race (BFE.dev #35)
+## Практика: реализовать Promise.race (BFE.dev #35)
 
 <https://bigfrontend.dev/problem/implement-Promise-race>
 
-### AbortController
+## AbortController
 
 <https://learn.javascript.ru/fetch-abort>
 
-## Области видимости и функции
+# Области видимости и функции
 
-### Замыкание
+## Замыкание
 
 <https://learn.javascript.ru/closure>
 
@@ -316,19 +316,19 @@ OK
 
 **Кейсы BFE**
 
-#### closure-1
+### closure-1
 
 <https://bigfrontend.dev/quiz/closure-1>
 
 OK
 
-#### block-scope-1
+### block-scope-1
 
 <https://bigfrontend.dev/quiz/block-scope-1>
 
 OK - let в цикле создаёт переменную на каждую итерацию
 
-### var
+## var
 
 <https://learn.javascript.ru/var>
 
@@ -340,19 +340,19 @@ IIFE - Immediately Invoke of function expression - использовался д
 
 **Кейсы BFE**
 
-#### try-catch
+### try-catch
 
 <https://bigfrontend.dev/quiz/try-catch>
 
 OK - по сути задача не про try-catch, а про устаревшую var...
 
-#### function
+### function
 
 <https://bigfrontend.dev/quiz/function>
 
 OK - опять задача про var. Ну а для функций нам тут важно, что все function declaration на самом деле происходят в начале блока
 
-### Объект функции, NFE
+## Объект функции, NFE
 
 <https://learn.javascript.ru/function-object>
 
@@ -366,39 +366,39 @@ NFE - Named Function Expression - возможность объявить осо
 
 **Кейсы BFE**
 
-#### undefined
+### undefined
 
 <https://bigfrontend.dev/quiz/undefined>
 
 ERROR - ответ для function.length - число её аргументов - в чём вообще суть и почему это в задаче на undefined? Фишка оказалась в том, что в нестрогом режиме undefined считается именем переменной, а func.length - количество обязательных аргументов
 
-### Практика: Event Emitter (Т-Банк)
+## Практика: Event Emitter (Т-Банк)
 
 <https://leetcode.com/problems/event-emitter/>
 
 Лучше всего использовать мапу мап + Symbol через замыкание, а не непосредственно адрес функции
 
-## Обработка исключений
+# Обработка исключений
 
-### try / catch / finally
+## try / catch / finally
 
 **Кейсы BFE**
 
-#### try-catch-finally
+### try-catch-finally
 
 <https://bigfrontend.dev/quiz/try-catch-finally>
 
 OK
 
-#### try-catch-finally-2
+### try-catch-finally-2
 
 <https://bigfrontend.dev/quiz/try-catch-finally-2>
 
 ERROR - если в finally есть return, то он перезапишет имеющийся уже return, а если в нём прои
 
-## Контекст вызова
+# Контекст вызова
 
-### Методы объекта, this
+## Методы объекта, this
 
 <https://learn.javascript.ru/object-methods>
 
@@ -408,25 +408,25 @@ this определяется вызывающим объектом => если 
 
 **Кейсы BFE**
 
-#### this-VII
+### this-VII
 
 <https://bigfrontend.dev/quiz/this-VII>
 
 OK
 
-#### this-II
+### this-II
 
 <https://bigfrontend.dev/quiz/this-II>
 
 OK
 
-### Reference Type
+## Reference Type
 
 <https://javascript.info/reference-type>
 
 Странная штука, но фактически можно представить вызов obj.method() как (obj, 'method', true | false)() - последний аргумент говорит, строгий ли режим
 
-### call/apply и декораторы
+## call/apply и декораторы
 
 <https://learn.javascript.ru/call-apply-decorators>
 
@@ -441,13 +441,13 @@ func.apply(context, args); // args должен быть псевдомасси�
 
 **Кейсы BFE**
 
-#### Function-call
+### Function-call
 
 <https://bigfrontend.dev/quiz/Function-call>
 
 OK
 
-### Привязка контекста, bind
+## Привязка контекста, bind
 
 <https://learn.javascript.ru/bind>
 
@@ -461,9 +461,9 @@ const bound = f.bind(context, [...args])
 
 Тоже надо бы на BFE потренироваться
 
-## Прототипы, классы и свойства объектов
+# Прототипы, классы и свойства объектов
 
-### Прототипное наследование
+## Прототипное наследование
 
 <https://learn.javascript.ru/prototype-inheritance>
 
@@ -475,13 +475,13 @@ delete может удалять лишь свойства самого объе
 
 **Кейсы BFE**
 
-#### Inheritance
+### Inheritance
 
 <https://bigfrontend.dev/quiz/Inheritance>
 
 OK
 
-### F.prototype
+## F.prototype
 
 <https://learn.javascript.ru/function-prototype>
 
@@ -491,13 +491,13 @@ OK
 
 **Кейсы BFE**
 
-#### constructor
+### constructor
 
 <https://bigfrontend.dev/quiz/constructor>
 
 OK - если в конце функции возвращается объект, он будет взять вместо this . Если примитив либо явного return нет, тогда будет взят this
 
-### Встроенные прототипы
+## Встроенные прототипы
 
 <https://learn.javascript.ru/native-prototypes>
 
@@ -510,7 +510,7 @@ OK - если в конце функции возвращается объект
 
 В prototype встроенных объектов можно дописать свои методы, тогда они будут доступны всем объектам этого типа - что удобно, но как по мне, опасно - единственный оправданный кейс - создание полифилов
 
-### Методы прототипов, объекты без свойства `__proto__`
+## Методы прототипов, объекты без свойства `__proto__`
 
 <https://learn.javascript.ru/prototype-methods>
 
@@ -524,7 +524,7 @@ OK - если в конце функции возвращается объект
 
 Через .create (да и через F.prototype) можно задать null - тогда объект станет "простейшим" - редкий кейс, когда нам почему-то мешают встроенные методы
 
-### Общая глава про классы - выпишу только то, что неочевидно
+## Общая глава про классы - выпишу только то, что неочевидно
 
 <https://learn.javascript.ru/classes>
 
@@ -557,7 +557,7 @@ instanceOf позволяет проверить, является ли объе
 
 Примесь - набор методов (класс), который предназначен для использования в других классах. Примесей может быть добавлено много и в других языках (некоторых, вроде Python) это делается через множественное наследование, однако в JS НАСЛЕДОВАНИЕ ЕДИНСТВЕННОЕ, из чего следует, что примеси мы так не подмешаем. Но в действительности делается это достаточно просто - через Object.assign(Class.prototype, Mixin) - ВАЖНО, что это НЕ НАСЛЕДОВАНИЕ - мы просто вливаем в список метода текущего класса нашу примесь. При этом у примеси может быть своя иерархия наследования - за счёт единственного момента записи `[[HomeObject]]` super будет работать
 
-### Флаги и дескрипторы свойств
+## Флаги и дескрипторы свойств
 
 <https://learn.javascript.ru/property-descriptors>
 
@@ -578,7 +578,7 @@ instanceOf позволяет проверить, является ли объе
 - `Object.seal(obj)` - запрет на добавление и удаление свойств (configurable: false для всех свойств)
 - `Object.freeze(obj)` - seal + запрет на изменение значений свойств (writable: false для всех свойств)
 
-### Proxy и Reflect
+## Proxy и Reflect
 
 <https://learn.javascript.ru/proxy>
 
@@ -598,15 +598,15 @@ Reflect - особый объект, методы которого позвол�
 
 **Кейсы BFE**
 
-#### proxy-i
+### proxy-i
 
 <https://bigfrontend.dev/quiz/proxy-i>
 
 ERROR - надо почитать про прокси
 
-## Итерируемые объекты и генераторы
+# Итерируемые объекты и генераторы
 
-### Итерируемые объекты
+## Итерируемые объекты
 
 <https://learn.javascript.ru/iterable>
 
@@ -622,13 +622,13 @@ ERROR - надо почитать про прокси
 
 **Кейсы BFE**
 
-#### iterable
+### iterable
 
 <https://bigfrontend.dev/quiz/iterable>
 
 OK
 
-### Генераторы
+## Генераторы
 
 <https://learn.javascript.ru/generators>
 
@@ -657,19 +657,19 @@ function* gen() {
 
 То же и для асинхронных перебираемых объектов - у них символ [Symbol.asyncIterator]() - метод next должен стать async. Либо через асинхронный генератор async *[Symbol.asyncIterator]()
 
-## Модули и TypeScript
+# Модули и TypeScript
 
-### Модули
+## Модули
 
 <https://learn.javascript.ru/modules>
 
-### TypeScript за 5 минут
+## TypeScript за 5 минут
 
 <https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html>
 
-## Подборки BFE
+# Подборки BFE
 
-### Практика: 5–10 квизов «что выведет код» про промисы, setTimeout и async (BFE.dev)
+## Практика: 5–10 квизов «что выведет код» про промисы, setTimeout и async (BFE.dev)
 
 <https://bigfrontend.dev/quiz>
 
@@ -684,7 +684,7 @@ function* gen() {
 - [setTimeout-2](#settimeout-2)
 - [setTimeout-III](#settimeout-iii)
 
-### Практика: ещё 10 квизов BFE на порядок вывода, по 2–3 минуты на каждый
+## Практика: ещё 10 квизов BFE на порядок вывода, по 2–3 минуты на каждый
 
 <https://bigfrontend.dev/quiz>
 
@@ -699,7 +699,7 @@ function* gen() {
 - [Function-call](#function-call)
 - [Promise-prototype-finally](#promise-prototype-finally)
 
-### Практика: 10 квизов BFE на порядок вывода, по 2–3 минуты
+## Практика: 10 квизов BFE на порядок вывода, по 2–3 минуты
 
 <https://bigfrontend.dev/quiz>
 
@@ -713,3 +713,20 @@ function* gen() {
 - [block-scope-1](#block-scope-1)
 - [Inheritance](#inheritance)
 - [iterable](#iterable)
+
+# Подключение скриптов
+Простой скрипт через `<script>`/`<script src>` блокирует загрузку HTML - прежде, чем продолжится отрисовка DOM, он должен загрузиться и выполниться. Из этого следует 2 проблемы:
+- Скрипт не будет иметь доступ к DOM-элементам
+- Скрипт блокирует показ UI
+
+Исправить это можно двумя атрибутами, которые работают на скриптах с `src`:
+- `defer` - начать загрузку скрипта в фоне, исполнение, когда загрузится DOM, но до события `DOMContentLoaded`. Выполняться будут в порядке объявления
+- `async` - загружаются и исполняются в фоне независимо от DOM и друг от друга
+
+Если создавать скрипт через JS (`document.createElement('script')`), то он по умолчанию `async`
+
+# `structuredClone()`
+Метод из объекта `window`, проводящий глубокое копирование объекта структурным алгоритмом:
+- Обходит объект вглубь, запоминая посещённые ссылки (безопасно копирует циклические типы)
+- Не копирует функции, DOM-элементы, а также метаданные и цепочку прототипов (они останутся теми же самыми)
+- Вторым аргументом после объекта можно передать `options: { transfer: [link1, link2] }` - ссылками будут указаны перемещаемые значения - они будут изъяты из оригинального объекта
