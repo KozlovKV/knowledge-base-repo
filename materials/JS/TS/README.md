@@ -14,7 +14,7 @@ TypeScript is the modification of JavaScript which protects us from most of of t
   - [`Readonly<T>`](#readonlyt)
   - [`Record<Keys, T>`](#recordkeys-t)
   - [`Pick<T, Keys>`/`Omit<T, Keys>`](#pickt-keysomitt-keys)
-  - [`Exclude<UnionT, ExcludingUnion>`/`Extract<UnionT, ExcludingUnion>`](#excludeuniont-excludingunionextractuniont-excludingunion)
+  - [`Exclude<UnionT, ExcludingUnion>`/`Extract<UnionT, ExtractingUnion>`](#excludeuniont-excludingunionextractuniont-extractingunion)
   - [`NonNullable<T>`](#nonnullablet)
   - [`Parameters<FuncT>`/`ConstructorParamters<FuncT>`](#parametersfunctconstructorparamtersfunct)
   - [`ReturnType<FuncT>`](#returntypefunct)
@@ -30,6 +30,8 @@ TypeScript is the modification of JavaScript which protects us from most of of t
   - [Ковариация и контрвариация](#ковариация-и-контрвариация)
 - [Условные типы](#условные-типы)
 - [Маппинг типов](#маппинг-типов)
+- [Реальный пример](#реальный-пример)
+- [Струтурность](#струтурность)
 
 # Cheat sheet
 ![](./cheat_sheet.png)
@@ -223,7 +225,7 @@ const todo: TodoPreview = {
 };
 ```
 
-## `Exclude<UnionT, ExcludingUnion>`/`Extract<UnionT, ExcludingUnion>`
+## `Exclude<UnionT, ExcludingUnion>`/`Extract<UnionT, ExtractingUnion>`
 Исключает из union-типа `UnionT` все варианты, подпадающие под `ExcludingUnion`
 
 *Самый наглядный пример - с `Shape` и `T3`:*
@@ -253,7 +255,7 @@ type T3 = Exclude<Shape, { kind: "circle" }>
 // }
 ```
 
-`Extract<UnionT, ExcludingUnion>`, наоборот, берёт из первого типа все варианты, применимые ко второму
+`Extract<UnionT, ExtractingUnion>`, наоборот, берёт из первого типа все варианты, применимые ко второму
 
 ```ts
 type T0 = Extract<"a" | "b" | "c", "a" | "f">;     
@@ -278,7 +280,7 @@ type T2 = Extract<Shape, { kind: "circle" }>
 Исключает из union-типа `null` и `undefined`
 
 ## `Parameters<FuncT>`/`ConstructorParamters<FuncT>`
-Возвращает картеж и типов аргументов функции типа `FuncT`
+Возвращает кортеж из типов аргументов функции типа `FuncT`
 - `ConstructorParameters` работает также, но лишь для конструкторов
 
 ## `ReturnType<FuncT>`
@@ -302,9 +304,9 @@ createStreetLight(["red", "yellow", "green"], "blue");  // Error - если бы
 ```
 
 ## `ThisParameterType<T>`
-Возвращает тип `this` для значения типа `T`
+Возвращает тип `this` для значения типа `T` (часто функция)
 
-Полезно для `.call`, `.apply` и прочих:
+Полезно для `.call`, `.apply` и прочих, т.к. позволяет указать, какой объект им подходит в качестве контекста:
 ```ts
 function toHex(this: Number) {
   return this.toString(16);
@@ -559,9 +561,10 @@ type User = Concrete<MaybeUser>;
 Также можно провести над ключами дополнительное отображение в нужный тип через `as`:
 ```ts
 type MappedTypeWithNewProperties<Type> = {
-    [Properties in keyof Type as NewKeyType]: Type[Properties]
+    [K in keyof Type as NewKeyType<K>]: Type[K]
 }
 ```
+Из записи может возникнуть некоторая путаница, но `K` внутри `[]` - это изначальные ключи итерирования, а вот уже за `:` - новые ключи, полученные через отображение `as`
 
 Например, для построения новых ключей
 ```ts
@@ -587,9 +590,10 @@ type LazyPerson = Getters<Person>;
 
 При получении `never` в одной из итераций она не будет взята
 
+# Реальный пример
 Примеы выше выглядели несколько искуственно - что-то более практически полезное начинается, когда мы совмещаем маппинг с условными типами.
 
-Вот реальный пример из практики, где я выводил из JSON'а переводов все возможные ключи для получения строк перевода:
+Вот реальный пример из практики, где я выводил из JSON'а переводов все возможные ключи для получения строк перевода. Здесь также были использованы индексный доступ и конструирование литералов:
 ```ts
 // Конструирует строки из ключей
 export type Join<K, P> = K extends string | number

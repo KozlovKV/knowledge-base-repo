@@ -6,6 +6,15 @@
 - [Список тэгов](#список-тэгов)
 - [Доступность](#доступность)
 - [`<button>`](#button)
+- [`<dialog>`](#dialog)
+- [Popover API](#popover-api)
+- [Events](#events)
+  - [Направление ивентов](#направление-ивентов)
+  - [`CustomEvent`](#customevent)
+  - [`addEventListener`](#addeventlistener)
+- [Secure context](#secure-context)
+- [Payment request API](#payment-request-api)
+- [WebRTC (real-time communication) API](#webrtc-real-time-communication-api)
 
 
 # Список тэгов
@@ -62,8 +71,8 @@
 По большей части инфа уже известна, напишу по третий аргумент:
 - `bool` - поставить слушатель на фазу захвата
 - object
-  - `signal: AbortController.signal` - позволяет прервать обработку ивента и удалить обработчик
-  - `capture: boll` - поставить слушатель на фазу захвата - по умолчанию `false`
+  - `signal: AbortController.signal` - позволяет прервать обработку ивента через внешний `AbortController` и удалить обработчик
+  - `capture: bool` - поставить слушатель на фазу захвата - по умолчанию `false`
   - `once: bool` - отработать один раз (затем удалится) - по умолчанию `false`
   - `passive: bool` - гарантирует, что обработчик не вызовет `Event.preventDefault()` (даже если его вызвать, он не сработает) - по умолчанию `false`
 
